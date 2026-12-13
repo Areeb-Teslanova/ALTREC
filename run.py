@@ -23,6 +23,8 @@ BACKEND = ROOT / "backend"
 FRONTEND = ROOT / "frontend"
 ARTIFACTS = ROOT / "artifacts"
 IS_WIN = os.name == "nt"
+# On Windows npm is npm.cmd; resolve the full path so subprocess can launch it
+NPM = shutil.which("npm") or "npm"
 
 
 def log(msg: str) -> None:
@@ -62,7 +64,7 @@ def ensure_frontend() -> None:
         sys.exit("Node.js/npm not found — install Node 18+ or run with --no-ui to use the API only.")
     if not (FRONTEND / "node_modules").exists():
         log("Installing frontend dependencies (npm install)…")
-        if run(["npm", "install", "--no-audit", "--no-fund"], cwd=FRONTEND) != 0:
+        if run([NPM, "install", "--no-audit", "--no-fund"], cwd=FRONTEND) != 0:
             sys.exit("npm install failed")
 
 
@@ -93,13 +95,13 @@ def main() -> None:
         elif args.prod:
             ensure_frontend()
             log("Building UI (vite build)…")
-            if run(["npm", "run", "build"], cwd=FRONTEND) != 0:
+            if run([NPM, "run", "build"], cwd=FRONTEND) != 0:
                 sys.exit("frontend build failed")
             log(f"Open http://localhost:{args.port}  (API + UI on one port)")
         else:
             ensure_frontend()
             log("Starting Vite dev server on :5173 (proxying /api -> :8000)")
-            procs.append(subprocess.Popen(["npm", "run", "dev"], cwd=str(FRONTEND)))
+            procs.append(subprocess.Popen([NPM, "run", "dev"], cwd=str(FRONTEND)))
             log(f"Open http://localhost:5173   |   demo tests: python demo_test.py")
         procs.append(subprocess.Popen(api_cmd, cwd=str(ROOT)))
         while True:
