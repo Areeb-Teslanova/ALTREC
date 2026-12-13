@@ -68,6 +68,14 @@ mule rings (4 injected clusters of 14 nodes) · shared-device farm anomalies.
 
 | Metric | Value |
 |---|---|
+| Precision (≥ step-up) | **0.857** |
+| Recall (≥ step-up) | **0.918** |
+| False-positive rate | **0.011** |
+| Block-tier precision / recall | **0.939 / 0.906** |
+| AUC-ROC / AUC-PR | **0.980 / 0.950** |
+| Calibration ECE | 0.074 |
+| p95 pre-flight latency (live, incl. SHAP) | **~10–15 ms** (shown live in the header) |
+| Train time | ~63 s (6,531 tx, synthetic) |
 | Precision (≥ step-up) | **0.919** |
 | Recall (≥ step-up) | **0.929** |
 | False-positive rate | **0.006** |
