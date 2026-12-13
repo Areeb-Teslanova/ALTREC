@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  @apply bg-ink-950 text-slate-200 antialiased;
+  background-image:
+    radial-gradient(1200px 500px at 12% -8%, rgba(56,189,248,0.07), transparent 60%),
+    radial-gradient(900px 420px at 92% 4%, rgba(239,68,68,0.05), transparent 55%);
+  background-attachment: fixed;
+}
+
+* { scrollbar-width: thin; scrollbar-color: #22304d transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #22304d; border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  .panel {
+    @apply bg-ink-900/80 border border-ink-700/60 rounded-xl backdrop-blur-sm;
+  }
+  .panel-title {
+    @apply text-[11px] font-semibold tracking-[0.14em] text-slate-400 uppercase;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-semibold tracking-wide;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors border;
+  }
+  .btn-primary {
+    @apply btn bg-accent/15 text-accent border-accent/40 hover:bg-accent/25 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-danger {
+    @apply btn bg-danger/15 text-danger-soft border-danger/40 hover:bg-danger/25 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply btn bg-ink-800/80 text-slate-300 border-ink-700 hover:bg-ink-750 hover:text-slate-100 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-warn {
+    @apply btn bg-warn/15 text-warn-soft border-warn/40 hover:bg-warn/25;
+  }
+  .input {
+    @apply w-full rounded-lg bg-ink-950/70 border border-ink-700 px-3 py-2 text-[13px] text-slate-200
+           placeholder-slate-500 outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition;
+  }
+  .stat-label { @apply text-[10px] font-semibold tracking-[0.13em] text-slate-500 uppercase; }
+  .mono { @apply font-mono tabular-nums; }
+  .nav-item {
+    @apply flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] text-slate-400
+           hover:text-slate-100 hover:bg-ink-800/70 cursor-pointer transition-colors;
+  }
+  .nav-item-active {
+    @apply nav-item bg-accent/10 text-accent border border-accent/25;
+  }
+}
+
+.tier-allow { @apply text-ok-soft bg-ok/10 border-ok/30; }
+.tier-stepup { @apply text-warn-soft bg-warn/10 border-warn/30; }
+.tier-block { @apply text-danger-soft bg-danger/10 border-danger/30; }
